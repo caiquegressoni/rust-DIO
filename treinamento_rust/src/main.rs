@@ -1,3 +1,6 @@
+use std::io;
+
+
 const TIPO_DE_DADO:i8 = 2; //Nao pode ser mutavel e tem tipo declarado explicitamente
 const PI:f64 = 3.14159;
 const NOME:&str = "Rust";
@@ -115,13 +118,20 @@ fn condicionais(){
     let mut x: i16 = 3;
     while x < 20{
         println!("novamente");
-        if x > 10 { break; }
+        println!("------------");
+        if x > 3 { break; }
         x += 1;
     }
 }
 
 fn tabuada(){
-    let valor_tabuada: i32 = 2;
+    println!("Digite o valor da tabuada: ");
+    let mut valor_tabuada: String = String::new();
+    io::stdin()
+    .read_line(&mut valor_tabuada)
+    .expect("Falha ao ler linha");
+
+    let valor_tabuada: i32 = valor_tabuada.trim().parse().expect("Por favor, digite um numero");
     for multiplicador in 1..=10{
         println!("{} x {} = {}", multiplicador, valor_tabuada, (multiplicador * valor_tabuada))
     }
