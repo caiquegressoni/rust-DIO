@@ -8,7 +8,7 @@ fn menu(){
     loop{
         println!(r#"
 |--------------------------|
-|Opção 1
+|Opção 1 (Subtrair)
 |--------------------------|
 |Opção 2 (Recursiva)
 |--------------------------|
@@ -30,7 +30,22 @@ fn menu(){
         let opcao: i32 = opcao.trim().parse().expect("Por favor, digite um numero");
 
         match opcao {
-            1 => println!("Você escolheu a opção Um"),
+            1 => {
+                let mut x: String = String::new();
+                let mut y: String = String::new();
+
+                println!("Digite o primeiro valor: ");
+                io::stdin().read_line(&mut x).expect("Falha ao ler a linha");
+
+                println!("Digite o segundo valor: ");
+                io::stdin().read_line(&mut y).expect("Falha ao ler a linha");
+
+                let x: i16 = x.trim().parse().expect("Por favor, digite um valor");
+                let y: i16 = y.trim().parse().expect("Por favor, digite um valor");
+
+                println!("Resultado: {}", subtrair(&x, &y));
+
+            },
             2 => {
                 let mostrar_na_tela:i32 = recursiva(1);
                 println!("{}", mostrar_na_tela);
@@ -76,4 +91,8 @@ fn recursiva(i: i32) -> i32{
     }
     println!("O valor de i é : {}", i);
     recursiva(i + 1)
+}
+
+fn subtrair(x:&i16, y:&i16) -> i16{
+    return x - y;
 }
