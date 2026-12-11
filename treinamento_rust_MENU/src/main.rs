@@ -1,6 +1,12 @@
-use std::io;
+use std::{io, time::Instant};
 
 fn main() {
+    let inicio = Instant::now();
+    let resultado = somar_ate(100_000_000);
+    let duracao = inicio.elapsed();
+
+    println!("Resultado: {}", resultado);
+    println!("Tempo: {:?}", duracao);
     menu();
 }
 
@@ -95,4 +101,14 @@ fn recursiva(i: i32) -> i32{
 
 fn subtrair(x:&i16, y:&i16) -> i16{
     return x - y;
+}
+
+fn somar_ate(limite: u64) -> u64{
+    let mut resultado = 0;
+    
+    for i in 1..=limite{
+        resultado +=i;
+    }
+    
+    return resultado;
 }
